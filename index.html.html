@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <title>Rangpur City Corporation -
+	    Tax Software</title>
+    <style>
+        body { font-family: 'SolaimanLipi', 'Segoe UI', Arial, sans-serif; background: #f4f7f6; padding: 20px; }
+        .container { max-width: 1150px; margin: auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; color: #2c3e50; }
+        input, select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        .btn-container { margin-top: 20px; display: flex; gap: 10px; }
+        button { padding: 12px 20px; border: none; border-radius: 5px; cursor: pointer; color: white; font-weight: bold; }
+        .btn-save { background: #27ae60; }
+        .btn-excel { background: #2980b9; }
+        .btn-backup { background: #8e44ad; }
+        .btn-delete { background: #e74c3c; padding: 5px 10px; font-size: 11px; }
+        table { width: 100%; margin-top: 20px; border-collapse: collapse; font-size: 13px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: center; }
+        th { background: #2c3e50; color: white; }
+        tfoot { background: #34495e; color: white; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>রংপুর সিটি কর্পোরেশন - হোল্ডিং ট্যাক্স সফটওয়্যার</h2>
+    
+    <div class="form-grid">
+        <div class="form-group"><label>করদাতার আইডি:</label><input type="text" id="tId" placeholder="ID (বাংলা বা ইংরেজি)"></div>
+        <div class="form-group"><label>বকেয়া বছর:</label><input type="text" id="dueYear" placeholder="যেমন: ২০২৩-২০২৪"></div>
+        <div class="form-group"><label>চলতি বছর:</label><input type="text" id="currYear" value="২০২৬-২০২৭"></div>
+        
+        <div class="form-group"><label>বকেয়া টাকা:</label><input type="text" id="dueAmt" value="০"></div>
+        <div class="form-group"><label>চলতি ট্যাক্স:</label><input type="text" id="currAmt" value="০"></div>
+        
+        <div class="form-group">
+            <label>ব্যাংকের নাম:</label>
+            <select id="bankName">
+                 <option value="">ব্যাংক নির্বাচন করুন</option>
+                <option value="০১০০০৩৪২৮২৩২৮"> জনতা ব্যাংক শিল্পনগরী</option>
+                <option value="৪৪৯৯০২০০০০২২৪">  রুপালী ব্যাংক কাচারী বাজার</option>
+                <option value="৪৪৫৭০২৪৪৪৪৮৫৬"> রুপালী ব্যাংক রেলক্রসিং</option>
+                <option value="২০০০০৮৭১">রূপালী ব্যাংক তেতুলতলা শাখা</option>
+                <option value="২০০০৪৬৪০৯">অগ্রণী ব্যাংক সেন্ট্রাল রোড</option>
+                <option value="৪৩১১৫০০০০১০২৩"> ঢাকা ব্যাংক রংপুর শাখা</option>
+                <option value="০০১৭২০০০০০০১২"> রাজশাহী কৃষি উন্নয়ন ব্যাংক</option>
+                <option value="৪০২০০০০৮৫৫৯৩৭৯"> অগ্রণী ব্যাংক বাস টার্মিনাল শাখা</option>
+                <option value="২০০০০৭২৬৫৫৩৪">অগ্রণী ব্যাংক ক্যাডেট কলেজ শাখা</option>
+                <option value="১৮০৬১৩১০০০০০০০৯">শাহজালাল ইসলামী ব্যাংক</option>
+                <option value="০২০০০০৪৮৪৯৩০৮">অগ্রণী ব্যাংক আলমনগর শাখা</option>
+                <option value="৫০০৬২৩৩০০৫৯৫১">সোনালী ব্যাংক মাহিগঞ্জ শাখা</option>
+                <option value="৪৬৬৪১০২০০০০৪৪">পূবালী ব্যাংক ধাপ শাখা</option>
+                <option value="০৩৯৩৬০০০০৪৬">স্ট্যান্ডার্ড ব্যাংক রংপুর শাখা</option>
+                <option value="০১০০২৭৪৬২৪২৩৪"> জনতা ব্যাংক রংপুর কর্পোরেট শাখা সরকারী</option>
+            </select>
+        </div>
+        <!-- ক্যালেন্ডার আসার জন্য type="date" করা হয়েছে -->
+        <div class="form-group"><label>জমাদানের তারিখ:</label><input type="date" id="payDate"></div>
+    </div>
+
+    <div class="btn-container">
+        <button class="btn-save" onclick="saveData()">বিল পোস্টিং</button>
+        <button class="btn-excel" onclick="exportToExcel()">এক্সেল ডাউনলোড</button>
+        <button class="btn-backup" onclick="downloadBackup()">ব্যাকআপ ডাউনলোড</button>
+    </div>
+
+    <table id="taxTable">
+        <thead>
+            <tr>
+                <th>তারিখ</th>
+                <th>ID</th>
+                <th>বকেয়া বছর</th>
+                <th>বকেয়া</th>
+                <th>১৫% সারচার্জ</th>
+                <th>চলতি বছর</th>
+                <th>চলতি</th>
+                <th>১০% রিবেট</th>
+                <th>ব্যাংক</th>
+                <th>মোট টাকা</th>
+                <th>অ্যাকশন</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+        <tfoot>
+            <tr>
+                <td colspan="3" style="text-align: right;">সর্বমোট:</td>
+                <td id="totDue">০</td>
+                <td id="totSurcharge">০</td>
+                <td>-</td>
+                <td id="totCurr">০</td>
+                <td id="totRebate">০</td>
+                <td>-</td>
+                <td id="grandTotal">০</td>
+                <td></td>
+            </tr>
+        </tfoot>
+    </table>
+</div>
+
+<script>
+    function parseNumeric(val) {
+        if (!val) return 0;
+        let str = val.toString().trim();
+        const bengaliNums = { '০': '0', '১': '1', '২': '2', '৩': '3', '৪': '4', '৫': '5', '৬': '6', '৭': '7', '৮': '8', '৯': '9' };
+        let englishStr = str.replace(/[০-৯]/g, (m) => bengaliNums[m]);
+        return parseFloat(englishStr) || 0;
+    }
+
+    function saveData() {
+        let tId = document.getElementById('tId').value.trim();
+        if (!tId) { alert("দয়া করে করদাতার আইডি লিখুন!"); return; }
+
+        let dueAmt = parseNumeric(document.getElementById('dueAmt').value);
+        let currAmt = parseNumeric(document.getElementById('currAmt').value);
+
+        let surcharge = Math.round(dueAmt * 0.15);
+        let rebate = Math.round(currAmt * 0.10);
+        let total = Math.round((dueAmt + surcharge) + (currAmt - rebate));
+
+        let data = {
+            tId: tId,
+            dueYear: document.getElementById('dueYear').value.trim(),
+            currYear: document.getElementById('currYear').value.trim(),
+            dueAmt: dueAmt,
+            surcharge: surcharge,
+            currAmt: currAmt,
+            rebate: rebate,
+            total: total,
+            bank: document.getElementById('bankName').value,
+            date: document.getElementById('payDate').value
+        };
+
+        let records = JSON.parse(localStorage.getItem('taxRecords') || '[]');
+        records.push(data);
+        localStorage.setItem('taxRecords', JSON.stringify(records));
+        
+        loadTable();
+        clearForm();
+    }
+
+    function clearForm() {
+        document.getElementById('tId').value = '';
+        document.getElementById('dueYear').value = '';
+        document.getElementById('currYear').value = '২০২৬-২০২৭';
+        document.getElementById('dueAmt').value = '০';
+        document.getElementById('currAmt').value = '০';
+        document.getElementById('bankName').value = '';
+        document.getElementById('payDate').value = '';
+    }
+
+    function loadTable() {
+        let tbody = document.querySelector("#taxTable tbody");
+        tbody.innerHTML = "";
+        let records = JSON.parse(localStorage.getItem('taxRecords') || '[]');
+        
+        let sumDue = 0, sumSurcharge = 0, sumCurr = 0, sumRebate = 0, sumGrandTotal = 0;
+
+        records.forEach((r, index) => {
+            sumDue += r.dueAmt;
+            sumSurcharge += r.surcharge;
+            sumCurr += r.currAmt;
+            sumRebate += r.rebate;
+            sumGrandTotal += r.total;
+
+            tbody.innerHTML += `<tr>
+                <td>${r.date || ''}</td>
+                <td>${r.tId}</td>
+                <td>${r.dueYear || ''}</td>
+                <td>${r.dueAmt}</td>
+                <td>${r.surcharge}</td>
+                <td>${r.currYear || ''}</td>
+                <td>${r.currAmt}</td>
+                <td>${r.rebate}</td>
+                <td>${r.bank || ''}</td>
+                <td>${r.total}</td>
+                <td><button class="btn-delete" onclick="deleteRecord(${index})">ডিলিট</button></td>
+            </tr>`;
+        });
+
+        // ফুটারে প্রতিটি কলামের আলাদা যোগফল বসানো
+        document.getElementById("totDue").innerText = sumDue;
+        document.getElementById("totSurcharge").innerText = sumSurcharge;
+        document.getElementById("totCurr").innerText = sumCurr;
+        document.getElementById("totRebate").innerText = sumRebate;
+        document.getElementById("grandTotal").innerText = sumGrandTotal;
+    }
+
+    function deleteRecord(index) {
+        let records = JSON.parse(localStorage.getItem('taxRecords') || '[]');
+        records.splice(index, 1);
+        localStorage.setItem('taxRecords', JSON.stringify(records));
+        loadTable();
+    }
+
+    function exportToExcel() {
+        let table = document.getElementById("taxTable");
+        let blob = new Blob(['\ufeff' + table.outerHTML], { type: 'application/vnd.ms-excel' });
+        let url = URL.createObjectURL(blob);
+        let link = document.createElement("a");
+        link.download = "Tax_Report.xls";
+        link.href = url;
+        link.click();
+    }
+
+    function downloadBackup() {
+        let dataStr = localStorage.getItem('taxRecords') || '[]';
+        let blob = new Blob([dataStr], { type: 'application/json' });
+        let url = URL.createObjectURL(blob);
+        let link = document.createElement("a");
+        link.download = "Tax_Backup.json";
+        link.href = url;
+        link.click();
+    }
+
+    window.onload = loadTable;
+</script>
+</body>
+</html>
